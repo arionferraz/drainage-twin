@@ -1,2 +1,24 @@
+# Planejamento privado (mantido fora do repositório público)
+plano_estrat_gico_e_t_cnico_drainagetwin.md
 
-/itwin4good/.env
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Python e ferramentas
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Notebooks, SO e IDEs
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
