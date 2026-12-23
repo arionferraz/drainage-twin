@@ -1,5 +1,9 @@
 # DrainageTwin
 
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB.svg)](https://www.python.org/)
+[![PostgreSQL + PostGIS](https://img.shields.io/badge/PostgreSQL-16%20%2B%20PostGIS-336791.svg)](https://postgis.net/)
+
 Sistema *software-first* de monitoramento e previsão hiperlocal contra **alagamentos** e **inundações urbanas** em **Porto Alegre (RS)**, construído sobre dados públicos abertos e arquitetura reproduzível.
 
 > [!WARNING]
@@ -15,6 +19,13 @@ Em ambientes urbanos como Porto Alegre, eventos hídricos críticos resultam de 
 * **Alagamento:** precipitação local intensa que excede a capacidade de escoamento da micro e macrodrenagem urbana.
 
 O DrainageTwin adota uma abordagem **software-first** (sem depender de hardware proprietário no MVP), integrando séries hidrológicas, meteorológicas e dados espaciais abertos para gerar previsões antecipadas por unidade hidráulica.
+
+```mermaid
+flowchart LR
+    A["Fontes Abertas\n(ANA, Defesa Civil RS,\nINMET, Open-Meteo, MDT)"] --> B["PostgreSQL + PostGIS\n(raw -> staging -> features)"]
+    B --> C["Modelo Encadeado\n1D Temporal -> 2D Espacial\n(Baselines, LSTM, SHAP)"]
+    C --> D["Validacao & Saidas\n(Backtest 2 modos,\nAnalitica, API/Alertas)"]
+```
 
 ---
 
@@ -56,8 +67,8 @@ Configurações operacionais de ambiente, segredos e extensões específicas de 
 
 ---
 
-## Histórico (`v0`)
+## Histórico (`v0`) & Documentação
 
-O protótipo original permanece preservado para consulta histórica:
-* Branch [`v0-Legacy`](https://github.com/arionferraz/drainage-twin/tree/v0-Legacy)
-* Release [`v0.1.0-legacy`](https://github.com/arionferraz/drainage-twin/releases/tag/v0.1.0-legacy)
+* **Decisões de Arquitetura:** [Índice de ADRs](docs/adr/README.md)
+* **Registro de Mudanças:** [CHANGELOG](CHANGELOG.md)
+* **Protótipo original (`v0`):** Branch [`v0-Legacy`](https://github.com/arionferraz/drainage-twin/tree/v0-Legacy) · Release [`v0.1.0-legacy`](https://github.com/arionferraz/drainage-twin/releases/tag/v0.1.0-legacy)
