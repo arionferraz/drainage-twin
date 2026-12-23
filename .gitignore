@@ -1,5 +1,7 @@
-# Planejamento privado (mantido fora do repositório público)
+# Planejamento e anotações locais (mantidos fora do repositório público)
 plano_estrat_gico_e_t_cnico_drainagetwin.md
+_estudo/
+GEMINI.md
 
 # Variáveis de ambiente e segredos
 .env
